@@ -59,6 +59,18 @@ filterButtons.forEach(button => button.addEventListener('click', () => {
   limit = pageSize;
   showProjects();
 }));
+// Ссылки из писем ведут сразу в раздел: deyarts-studio.ru/#beauty, #auto, #tools и так далее.
+const sections = { auto: 'Авто', beauty: 'Красота', tools: 'Инструменты', tech: 'Техника', home: 'Для дома',
+  kids: 'Детям', clothes: 'Одежда', sport: 'Хобби и спорт' };
+function openSection() {
+  const wanted = sections[decodeURIComponent(location.hash.slice(1))];
+  if (!wanted) return;
+  category = wanted;
+  limit = pageSize;
+  showProjects();
+  document.getElementById('works')?.scrollIntoView();
+}
+window.addEventListener('hashchange', openSection);
 more.addEventListener('click', () => {
   const firstNew = matchingProjects()[limit];
   limit += pageSize;
@@ -66,6 +78,7 @@ more.addEventListener('click', () => {
   firstNew?.querySelector('button')?.focus({ preventScroll: true });
 });
 showProjects();
+openSection();
 
 const viewer = document.getElementById('viewer');
 const currentImage = document.getElementById('viewer-image');
